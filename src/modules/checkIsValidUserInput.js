@@ -9,7 +9,22 @@
  * @return {boolean} - True if the user input is valid, false otherwise
  */
 function checkIsValidUserInput(userInput) {
-  /* Write your code here */
+  if (
+    Number.isNaN(Number(userInput)) ||
+    userInput[0] === '0' ||
+    userInput.length !== 4 ||
+    new Set(userInput).size !== 4
+  ) {
+    return false;
+  }
+
+  for (const char of userInput) {
+    if (char < '0' || char > '9') {
+      return false;
+    }
+  }
+
+  return true;
 }
 
 module.exports = {
