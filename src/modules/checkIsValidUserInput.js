@@ -18,6 +18,12 @@ function checkIsValidUserInput(userInput) {
     return false;
   }
 
+  for (const char of userInput) {
+    if (char < '0' || char > '9') {
+      return false;
+    }
+  }
+
   return true;
 }
 
