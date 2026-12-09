@@ -9,7 +9,15 @@
  * @return {boolean} - True if the user input is valid, false otherwise
  */
 function checkIsValidUserInput(userInput) {
-  /* Write your code here */
+  if (typeof userInput !== 'string') {
+    return false;
+  }
+
+  if (!/^[1-9]\d{3}$/.test(userInput)) {
+    return false;
+  }
+
+  return new Set(userInput).size === userInput.length;
 }
 
 module.exports = {
