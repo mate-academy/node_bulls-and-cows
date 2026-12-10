@@ -1,48 +1,36 @@
 'use strict';
 
-const readline = require('readline');
 const { generateRandomNumber } = require('./modules/generateRandomNumber.js');
 const { checkIsValidUserInput } = require('./modules/checkIsValidUserInput.js');
 const { getBullsAndCows } = require('./modules/getBullsAndCows.js');
+const { print, askQuestion, close } = require('./modules/io.js');
 
-const rl = readline.createInterface({
-  input: process.stdin,
-  output: process.stdout,
-});
+const PROMPT_MESSAGE =
+  'Enter a 4-digit number with distinct digits (the first cannot be 0): ';
 
-const numberToGuess = generateRandomNumber();
+async function startGame() {
+  const numberToGuess = generateRandomNumber();
 
-function askGuess() {
-  rl.question(
-    'Enter a 4-digit number with distinct digits (the first cannot be 0): ',
-    (answer) => {
-      const guess = answer.trim();
+  print('The game "Bulls and Cows" has begun!');
 
-      if (!checkIsValidUserInput(guess)) {
-        // eslint-disable-next-line no-console
-        console.log('Invalid input. Try again.');
-        askGuess();
+  while (true) {
+    const guess = await askQuestion(PROMPT_MESSAGE);
 
-        return;
-      }
+    if (!checkIsValidUserInput(guess)) {
+      print('Invalid input. Try again.');
+      continue;
+    }
 
-      const { bulls, cows } = getBullsAndCows(guess, numberToGuess);
+    const { bulls, cows } = getBullsAndCows(guess, numberToGuess);
 
-      // eslint-disable-next-line no-console
-      console.log(`Bulls: ${bulls}, Cows: ${cows}`);
+    print(`Bulls: ${bulls}, Cows: ${cows}`);
 
-      if (bulls === 4) {
-        // eslint-disable-next-line no-console
-        console.log(`Hello! You guessed the number ${numberToGuess}!`);
-        rl.close();
-
-        return;
-      }
-      askGuess();
-    },
-  );
+    if (bulls === 4) {
+      print(`Hello! You guessed the number ${numberToGuess}!`);
+      close();
+      break;
+    }
+  }
 }
 
-// eslint-disable-next-line no-console
-console.log('The game "Bulls and Cows" has begun!');
-askGuess();
+startGame();
