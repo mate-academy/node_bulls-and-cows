@@ -8,6 +8,19 @@
  */
 function generateRandomNumber() {
   /* Write your code here */
+  const digits = new Set();
+
+  while (digits.size < 4) {
+    const digit = Math.floor(Math.random() * 10);
+
+    if (digits.size === 0 && digit === 0) {
+      continue;
+    }
+
+    digits.add(digit);
+  }
+
+  return Number([...digits].join(''));
 }
 
 module.exports = {
