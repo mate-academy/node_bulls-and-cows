@@ -1,7 +1,7 @@
 'use strict';
 
 function checkIsValidUserInput(userInput) {
-  if (!/^\d{4}$/.test(userInput)) {
+  if (!/^[1-9]\d{3}$/.test(userInput)) {
     return false;
   }
 

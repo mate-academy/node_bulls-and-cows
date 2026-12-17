@@ -5,7 +5,13 @@ function generateRandomNumber() {
 
   digits.sort(() => Math.random() - 0.5);
 
-  return Number(digits.slice(0, 4).join(''));
+  if (digits[0] === 0) {
+    [digits[0], digits[1]] = [digits[1], digits[0]];
+  }
+
+  const randomNumber = digits.slice(0, 4).join('');
+
+  return Number(randomNumber);
 }
 
 module.exports = {
