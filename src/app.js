@@ -21,7 +21,10 @@ function askForGuess() {
       return;
     }
 
-    const { bulls } = getBullsAndCows(Number(userInput), numberToGuess);
+    const { bulls, cows } = getBullsAndCows(Number(userInput), numberToGuess);
+
+    // eslint-disable-next-line no-console
+    console.log(`Bulls: ${bulls}, Cows: ${cows}`);
 
     if (bulls === 4) {
       rl.close();
