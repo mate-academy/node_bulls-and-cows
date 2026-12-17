@@ -10,6 +10,19 @@
  */
 function checkIsValidUserInput(userInput) {
   /* Write your code here */
+  if (userInput.length !== 4) {
+    return false;
+  }
+
+  if (userInput[0] === '0') {
+    return false;
+  }
+
+  if (/[^0-9]/.test(userInput)) {
+    return false;
+  }
+
+  return new Set(userInput).size === 4;
 }
 
 module.exports = {
