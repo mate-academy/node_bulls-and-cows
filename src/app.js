@@ -1,21 +1,16 @@
 'use strict';
 /* eslint-disable no-console */
 
-const readline = require('readline/promises');
 const { generateRandomNumber } = require('./modules/generateRandomNumber');
 const { checkIsValidUserInput } = require('./modules/checkIsValidUserInput');
 const { getBullsAndCows } = require('./modules/getBullsAndCows');
+const { askUser, print, close } = require('./modules/userInterface');
 
 async function main() {
-  const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout,
-  });
-
   const generatedNum = generateRandomNumber();
 
   while (true) {
-    const answer = await rl.question('Enter a number: ');
+    const answer = await askUser('Enter a number: ');
 
     if (!checkIsValidUserInput(answer)) {
       console.log('Please enter a number of 4 different digits');
@@ -27,12 +22,12 @@ async function main() {
     console.log(result);
 
     if (result.bulls === 4) {
-      console.log('You win!');
+      print('You win!');
       break;
     }
   }
 
-  rl.close();
+  close();
 }
 
 main();
