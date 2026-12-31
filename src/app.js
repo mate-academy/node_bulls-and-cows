@@ -13,13 +13,13 @@ async function main() {
     const answer = await askUser('Enter a number: ');
 
     if (!checkIsValidUserInput(answer)) {
-      console.log('Please enter a number of 4 different digits');
+      print('Please enter a number of 4 different digits');
       continue;
     }
 
     const result = getBullsAndCows(+answer, generatedNum);
 
-    console.log(result);
+    print(result);
 
     if (result.bulls === 4) {
       print('You win!');
