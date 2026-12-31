@@ -9,7 +9,22 @@
  * @return {boolean} - True if the user input is valid, false otherwise
  */
 function checkIsValidUserInput(userInput) {
-  /* Write your code here */
+  if (typeof userInput !== 'string') {
+    return false;
+  }
+
+  const arr = Array.from(userInput);
+  const isNumArr = arr.every((el) => '0123456789'.includes(el));
+
+  if (arr.length !== 4 || !isNumArr || arr[0] === '0') {
+    return false;
+  }
+
+  if (new Set(arr).size !== arr.length) {
+    return false;
+  }
+
+  return true;
 }
 
 module.exports = {

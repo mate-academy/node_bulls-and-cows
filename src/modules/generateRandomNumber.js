@@ -7,7 +7,18 @@
  * @return {number} A random 4-digit number
  */
 function generateRandomNumber() {
-  /* Write your code here */
+  const digits = [];
+
+  while (digits.length < 4) {
+    const num = Math.floor(Math.random() * 10);
+    const isLeadingZero = digits.length === 0 && num === 0;
+
+    if (!isLeadingZero && !digits.includes(num)) {
+      digits.push(num);
+    }
+  }
+
+  return Number(digits.join(''));
 }
 
 module.exports = {

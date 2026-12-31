@@ -13,7 +13,23 @@
  * Example: { bulls: 1, cows: 2 }
  */
 function getBullsAndCows(userInput, numberToGuess) {
-  /* Write your code here */
+  const result = {
+    bulls: 0,
+    cows: 0,
+  };
+
+  const strUser = String(userInput);
+  const strGuess = String(numberToGuess);
+
+  for (let i = 0; i < strUser.length; i++) {
+    if (strGuess[i] === strUser[i]) {
+      result.bulls++;
+    } else if (strGuess.includes(strUser[i])) {
+      result.cows++;
+    }
+  }
+
+  return result;
 }
 
 module.exports = {
